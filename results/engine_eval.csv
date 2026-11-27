@@ -1,0 +1,19 @@
+model,description,eval_set,n_openings,games_per_level,level1,level2,level3,mean,legal_first_try_pct,legal_within_3_pct,random_moves_pct
+base_model,pre-trained model (no post-training),seed 0,20,40,0.150,0.062,0.013,0.075,85.7,96.98,3.02
+sft_big_kl01,distillation rounds 1-2; lr 1e-3; KL 0.1 to base,seed 0,20,40,0.087,0.062,0.000,0.050,88.9,97.91,2.09
+sft_big_kl0,distillation rounds 1-2; lr 1e-3; no KL,seed 0,20,40,0.113,0.050,0.037,0.067,90.3,98.24,1.76
+sft_lr1e4,distillation rounds 1-2; lr 1e-4; no KL,seed 0,20,40,0.150,0.087,0.037,0.092,89.2,97.88,2.12
+sft_all_lr1e4,distillation rounds 1-3; lr 1e-4; no KL,seed 0,20,40,0.138,0.075,0.013,0.075,90.7,98.03,1.97
+grpo_model,GRPO from sft_lr1e4; Stockfish depth 6; beta 0.05; 400 steps,seed 0,20,40,0.200,0.100,0.050,0.117,90.7,97.99,2.01
+grpo_model_step200,same run at 200 steps,seed 0,20,40,0.200,0.050,0.025,0.092,90.9,98.29,1.71
+grpo_b02,GRPO from sft_lr1e4; depth 6; beta 0.2; 400 steps,seed 0,20,40,0.138,0.125,0.050,0.104,90.8,98.35,1.65
+legal_teacher_round0,course on-policy legality script; course engine level 3 as teacher; 1 round,seed 0,20,40,0.188,0.087,0.062,0.113,91.3,98.16,1.84
+grpo_lt,GRPO from legal_teacher_round0; depth 6; beta 0.1; 400 steps,seed 0,20,40,0.212,0.125,0.037,0.125,92.2,98.24,1.76
+mix07,0.7 x grpo_model + 0.3 x base_model (weight averaging),seed 0,20,40,0.188,0.087,0.000,0.092,89.8,97.84,2.16
+mix05,0.5 x grpo_model + 0.5 x base_model (weight averaging),seed 0,20,40,0.175,0.062,0.013,0.083,88.6,97.39,2.61
+base_model,pre-trained model (no post-training),seed 1,50,100,0.135,0.080,0.050,0.088,87.1,97.39,2.61
+grpo_model,GRPO from sft_lr1e4; Stockfish depth 6; beta 0.05; 400 steps,seed 1,50,100,0.160,0.105,0.055,0.107,90.0,97.79,2.21
+grpo_v2_step400,GRPO from sft_lr1e4; depth 8; beta 0.05; checkpoint at 400 steps,seed 1,50,100,0.175,0.120,0.040,0.112,90.1,98.04,1.96
+grpo_v2,GRPO from sft_lr1e4; depth 8; beta 0.05; 600 steps (final model),seed 1,50,100,0.245,0.165,0.075,0.162,89.5,97.67,2.33
+base_model,pre-trained model (no post-training),course held-out openings,,,,,,0.088,,,
+grpo_v2,final model,course held-out openings,,,,,,0.132,,,

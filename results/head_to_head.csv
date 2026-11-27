@@ -1,0 +1,11 @@
+model,opponent,seed,n_openings,games,wins,draws,losses,score
+sft_lr1e4,base_model,1,50,100,6,81,13,0.465
+grpo_model,base_model,1,30,60,2,46,12,0.417
+grpo_model,base_model,2,50,100,6,84,10,0.480
+grpo_b02,base_model,1,50,100,2,89,9,0.465
+grpo_v2_step400,base_model,1,50,100,3,87,10,0.465
+grpo_v2,base_model,1,50,100,1,81,18,0.415
+legal_teacher_round0,base_model,1,50,100,4,76,20,0.420
+grpo_lt,base_model,1,50,100,0,73,27,0.365
+mix07,base_model,1,50,100,6,77,17,0.445
+mix05,base_model,1,50,100,3,87,10,0.465
