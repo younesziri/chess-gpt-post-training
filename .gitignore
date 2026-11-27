@@ -1,0 +1,10 @@
+# generated data and model weights (large, regenerable, derived from the course model)
+data/
+*.jsonl
+*.safetensors
+*.zip
+*.enc
+# environment
+.venv/
+__pycache__/
+.DS_Store
